@@ -18,7 +18,7 @@ Run this in the folder that holds `index.html`, then open http://localhost:8000.
 
 The page is maintained in the authors' research repository, next to the manuscript, and pushed here. Its text lives in `tools/index.template.html`, and `index.html` is generated from it by `tools/build.py`. Every `{{key}}` in the template is filled with the value that `\R{key}` prints in the paper, read from the manuscript's `numbers.tex`, so the numbers on the page and in the paper come from one source. `{{key|n}}` drops the percent sign for table cells whose header carries the unit, and the build stops when a key is missing.
 
-`tools/make_assets.py` makes the web images from the manuscript figures (it needs Pillow, `pdftocairo` and `cwebp`). The step-through under "Follow one acquisition" reads the JSON block next to it in the template, which holds the saved scores of the slice in the paper's Figure 1. `assets/when-to-stop-scanning.pdf` is a build of the manuscript.
+`tools/make_assets.py` makes the web images from the manuscript figures (it needs Pillow, `pdftocairo` and `cwebp`). The step-through under "Follow one acquisition" reads the JSON block next to it in the template, which holds the saved scores of the slice in the paper's Figure 1.
 
 Both scripts expect the research repository's layout (`MIDL2027/Website` next to `MIDL2027/stopping`) and do not run from this repository alone.
 
@@ -35,8 +35,8 @@ python3 MIDL2027/Website/tools/publish.py -m "Describe the change"
 
 ## Placeholders
 
-- The Code button is disabled until the code is public. The template marks the spot for the repository link.
-- The Paper button points to the PDF in `assets/`. Once the paper is on arXiv or OpenReview, point it there and update the BibTeX entry and the line above it.
+- The Paper and Code buttons are disabled until each is public. The template marks the spots for the links.
+- Once the paper is on arXiv or OpenReview, also update the BibTeX entry and the line above it.
 
 ## Credits
 

@@ -60,13 +60,12 @@ h1 { max-width: 1140px; margin: 0 auto 24px; color: var(--ink); font-size: 44px;
 .section { padding-block: 42px; }
 .section-intro { margin-top: 20px; font-size: 16px; line-height: 1.7; }
 .abstract-section { padding-block: 36px; }
-.abstract-section, .method-section, .evaluation-section, .conclusion-section, .citation-section { background: var(--band); }
+.abstract-section, .evaluation-section, .citation-section { background: var(--band); }
 .abstract-section .section-intro { margin-top: 18px; }
 .paper-figure { margin: 30px auto 0; }
 .paper-figure a { display: block; }
 .paper-figure img { width: 100%; }
 .subsection-title { margin-top: 34px; font-size: 20px; text-align: center; }
-.results-subtitle { margin: 40px 0 0; color: var(--ink); font-size: 18px; font-weight: 600; line-height: 1.4; text-align: center; }
 figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; line-height: 1.6; text-align: center; }
 
 /* Displayed equations */
@@ -74,6 +73,7 @@ figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; line-height
 .equation math { font-size: 1.2em; }
 
 /* Step-through of one acquisition */
+#walkthrough { margin-top: 14px; }
 .stepper { margin-top: 30px; }
 .stepper-panels { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px 36px; align-items: start; }
 .stepper-kspace { margin: 0; }
@@ -97,7 +97,7 @@ figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; line-height
 .step-button:disabled { border-color: #8a8a8a; background: #8a8a8a; cursor: default; }
 .reset-button { min-height: 42px; padding: 9px 4px; border: 0; background: transparent; color: var(--muted); font-size: 14px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .reset-button:hover { color: var(--ink); }
-.stepper-status { min-height: 5.1em; margin-top: 16px; font-size: 16px; line-height: 1.7; }
+.stepper-status { min-height: 3.4em; margin-top: 16px; font-size: 16px; line-height: 1.7; }
 .stepper-status .verdict-continue { color: var(--fig-orange); font-weight: 600; }
 .stepper-status .verdict-stop { color: var(--fig-green); font-weight: 600; }
 .chart-axis { stroke: #b9c0c6; stroke-width: 1; }
@@ -121,9 +121,10 @@ figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; line-height
 .results-panel { padding-top: 4px; }
 .results-panel > h3 { font-size: 22px; margin-top: 30px; text-align: center; letter-spacing: -.3px; }
 .results-panel + .results-panel > h3 { margin-top: 56px; }
-.has-tabs .results-panel + .results-panel > h3 { margin-top: 30px; }
+/* With tabs, the tab names the panel, so its heading is only shown without JavaScript. */
+.has-tabs .results-panel > h3 { display: none; }
+.has-tabs .results-panel > .section-intro:first-of-type { margin-top: 28px; }
 .results-panel:focus-visible { outline: 2px solid var(--blue); outline-offset: 8px; }
-.source-note { margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 1.65; }
 
 /* Tables */
 .table-scroll { margin-top: 24px; overflow-x: auto; }
@@ -150,13 +151,14 @@ figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; line-height
 .data-table.settings-table thead th { text-align: left; }
 .data-table.settings-table tbody th { white-space: normal; width: 24%; color: var(--ink); }
 .wide-table { min-width: 720px; }
-.savings-table td:nth-child(4), .savings-table td:nth-child(6) { --ci: 10ch; }
+.savings-table td:nth-child(3), .savings-table td:nth-child(5) { --ci: 10ch; }
 /* The three results tables are wider than the text column where the window allows it. */
 @media (min-width: 980px) {
   .table-scroll.wide { width: 900px; margin-left: -50px; }
 }
 
 /* Acknowledgments, citation, footer */
+.acknowledgments-section { border-top: 1px solid var(--line); }
 .acknowledgments-section .section-intro { font-size: 14px; line-height: 1.7; color: var(--muted); }
 .acknowledgments-section h2 { font-size: 24px; }
 .citation-section { padding-top: 36px; padding-bottom: 12px; }
@@ -206,7 +208,7 @@ figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; line-height
   .data-table { font-size: 13px; }
   .data-table th, .data-table td { padding: 10px 9px; }
   .data-table.settings-table tbody th { width: 30%; }
-  .stepper-status { font-size: 15px; min-height: 8.5em; }
+  .stepper-status { font-size: 15px; min-height: 5.1em; }
   .citation-heading h2 { font-size: 24px; }
   .citation-code { font-size: 11px; padding: 16px; }
   .citation-section { padding-bottom: 0; }

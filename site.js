@@ -55,7 +55,7 @@ if (results && resultsTabs) {
   }
 }
 
-/* Step-through of the Figure 1 slice. All values come from the JSON block in the page. */
+/* Step-through of one slice. All values come from the JSON block in the page. */
 const walkthrough = document.querySelector('#walkthrough');
 const stepper = document.querySelector('#stepper');
 const stepperData = document.querySelector('#stepper-data');
@@ -148,16 +148,14 @@ if (walkthrough && stepper && stepperData) {
   }
 
   function describe(level) {
-    const lines = `${data.lines[level]} of ${data.totalLines} lines`;
     if (level === 0) {
-      return `The probe acquires ${lines} at ${mathR(data.levels[0])}. It cannot trigger stopping, because the change score needs two successive levels.`;
+      return `The probe acquires ${data.lines[0]} of ${data.totalLines} lines and cannot trigger stopping.`;
     }
-    const start = `At ${mathR(data.levels[level])} the scanner holds ${lines}.`;
-    const offline = `Checked offline against the reference, the discrepancy is ${two(data.e[level])} times the quality target`;
+    const start = `At ${mathR(data.levels[level])}, the score of ${two(data.z[level])} is`;
     if (level < data.stop) {
-      return `${start} The score of ${two(data.z[level])} lies above the threshold of ${two(data.theta)}, so <span class="verdict-continue">acquisition continues</span>. ${offline}.`;
+      return `${start} above the threshold of ${two(data.theta)}, so <span class="verdict-continue">acquisition continues</span>.`;
     }
-    return `${start} The score of ${two(data.z[level])} is at most the threshold of ${two(data.theta)}, so <span class="verdict-stop">acquisition stops</span> at ${percent(data.cost[level])} of the lines, where the optimized fixed protocol acquires ${percent(data.fixedCost)}. ${offline}, so the slice meets it.`;
+    return `${start} below the threshold of ${two(data.theta)}, so <span class="verdict-stop">acquisition stops</span> at ${percent(data.cost[level])} of the lines. The optimized fixed protocol acquires ${percent(data.fixedCost)}.`;
   }
 
   function render(level) {
