@@ -48,6 +48,7 @@ math { font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Noto 
 h1 { max-width: 1140px; margin: 0 auto 24px; color: var(--ink); font-size: 44px; font-weight: 600; line-height: 1.15; letter-spacing: -1.5px; }
 .authors { max-width: 1180px; margin-inline: auto; font-size: 22px; line-height: 1.65; }
 .authors span { display: inline-block; }
+.authors sup, .affiliation sup { color: var(--muted); font-size: .65em; margin-left: 2px; }
 .affiliation { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; font-size: 14px; margin-top: 12px; line-height: 1.6; }
 .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 21px; }
 .hero-links a, .hero-links button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 8px 18px; border: 0; border-radius: 999px; color: #fff; background: #363636; font-size: 15px; line-height: 1.4; text-decoration: none; }
