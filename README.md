@@ -18,7 +18,7 @@ Run this in the folder that holds `index.html`, then open http://localhost:8000.
 
 The page is maintained in the authors' research repository, next to the manuscript, and pushed here. Its text lives in `tools/index.template.html`, and `index.html` is generated from it by `tools/build.py`. Every `{{key}}` in the template is filled with the value that `\R{key}` prints in the paper, read from the manuscript's `numbers.tex`, so the numbers on the page and in the paper come from one source. `{{key|n}}` drops the percent sign for table cells whose header carries the unit, and the build stops when a key is missing.
 
-`tools/make_assets.py` makes the web images from the manuscript figures (it needs Pillow, `pdftocairo` and `cwebp`). The step-through under "Follow one acquisition" reads the JSON block next to it in the template, which holds the saved scores of the slice in the paper's Figure 1.
+`tools/make_assets.py` makes the web images from the manuscript figures (it needs Pillow, `pdftocairo` and `cwebp`). The step-through under "Follow one acquisition" reads the JSON block next to it in the template, which holds the saved scores of the slice in the paper's Figure 1. The reconstructions shown beside the k-space views are regenerated for that slice by `tools/make_recon_frames.py` with the paper's settings (about 20 minutes on a laptop CPU), because the paper's records keep only scalars.
 
 Both scripts expect the research repository's layout (`MIDL2027/Website` next to `MIDL2027/stopping`) and do not run from this repository alone.
 

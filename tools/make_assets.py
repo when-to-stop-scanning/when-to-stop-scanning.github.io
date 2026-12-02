@@ -3,7 +3,8 @@
 Run from anywhere:  python3 MIDL2027/Website/tools/make_assets.py
 Needs Pillow, pdftocairo (poppler) and cwebp. Nothing is redrawn: the figure
 PDFs of the Overleaf draft are rasterized, and the k-space views of the
-step-through are copied from the assets of the paper's Figure 1.
+step-through are copied from the assets of the paper's Figure 1. The
+reconstructions of the step-through come from tools/make_recon_frames.py.
 """
 from pathlib import Path
 import shutil
@@ -18,6 +19,7 @@ OVERLEAF_FIGS = STOPPING / 'overleaf' / 'figures'
 KSPACE = STOPPING / 'figures' / 'headlinefigure' / 'assets'
 OUT = SITE / 'assets' / 'figures'
 DEMO = SITE / 'assets' / 'demo'
+FRAMES = SITE.parents[1] / 'data' / 'website_walkthrough' / 'frames.npz'
 
 
 def webp(image, path, width=None, quality=90, lossless=False):
@@ -47,6 +49,22 @@ def main():
     # k-space views of the step-through slice at every acquisition level
     for name in ('16', '8', '6', '4', '3', '2', '1p5', '1'):
         shutil.copyfile(KSPACE / f'fastmri_kspace_R{name}.png', DEMO / f'kspace-R{name}.png')
+    recon_frames()
+
+
+def recon_frames():
+    """Reconstruction of the step-through slice at every level: magnitude of the two-sample mean, one window for all."""
+    import numpy as np
+    if not FRAMES.exists():
+        print(f'skipped the reconstructions: {FRAMES} is missing (run tools/make_recon_frames.py run)')
+        return
+    frames = np.load(FRAMES)
+    peak = float(np.percentile(np.abs(frames['reference']), 99.5))     # the display window of every level
+    for level, mean in zip(frames['levels'], frames['mean']):
+        name = f'{level:g}'.replace('.', 'p')
+        pixels = np.round(np.clip(np.abs(mean) / peak, 0, 1) * 255).astype(np.uint8)
+        Image.fromarray(pixels, mode='L').save(DEMO / f'recon-R{name}.png', optimize=True)
+        print(f'assets/demo/recon-R{name}.png  {pixels.shape[1]}x{pixels.shape[0]}')
 
 
 if __name__ == '__main__':

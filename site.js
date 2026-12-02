@@ -67,6 +67,8 @@ if (walkthrough && stepper && stepperData) {
   const chart = stepper.querySelector('#stepper-chart');
   const image = stepper.querySelector('#stepper-kspace');
   const imageCaption = stepper.querySelector('#stepper-kspace-caption');
+  const recon = stepper.querySelector('#stepper-recon');
+  const reconCaption = stepper.querySelector('#stepper-recon-caption');
   const linesOutput = stepper.querySelector('#stepper-lines');
   const fill = stepper.querySelector('#stepper-fill');
   const track = stepper.querySelector('#stepper-track');
@@ -80,9 +82,10 @@ if (walkthrough && stepper && stepperData) {
   const percent = value => `${Math.round(100 * value)}%`;
   const mathR = level => `<math><mi>R</mi><mo>=</mo><mn>${level}</mn></math>`;
   const source = level => `assets/demo/kspace-${data.images[level]}.png`;
+  const reconSource = level => `assets/demo/recon-${data.images[level]}.png`;
 
   // Chart geometry in viewBox units.
-  const box = { left: 44, right: 468, top: 14, bottom: 232 };
+  const box = { left: 44, right: 388, top: 14, bottom: 232 };
   const yMax = 5.2;
   const x = index => box.left + 18 + index * (box.right - box.left - 36) / last;
   const y = value => box.bottom - (box.bottom - box.top) * Math.max(value, 0) / yMax;
@@ -163,7 +166,10 @@ if (walkthrough && stepper && stepperData) {
     stepper.dataset.state = stopped ? 'stopped' : level === 0 ? 'probe' : 'running';
     image.src = source(level);
     image.alt = `k-space of the slice with ${data.lines[level]} of ${data.totalLines} phase-encode lines acquired`;
-    imageCaption.innerHTML = `Acquired k-space at ${mathR(data.levels[level])}${level === 0 ? ' (probe)' : ''}`;
+    imageCaption.innerHTML = `k-space at ${mathR(data.levels[level])}${level === 0 ? ' (probe)' : ''}`;
+    recon.src = reconSource(level);
+    recon.alt = `Reconstruction of the slice from ${data.lines[level]} of ${data.totalLines} phase-encode lines`;
+    reconCaption.innerHTML = `Reconstruction at ${mathR(data.levels[level])}`;
     linesOutput.textContent = `${data.lines[level]} of ${data.totalLines} (${percent(data.cost[level])})`;
     fill.style.width = `${100 * data.cost[level]}%`;
     nextButton.disabled = stopped;
@@ -189,7 +195,10 @@ if (walkthrough && stepper && stepperData) {
   fixedLabel.textContent = `Optimized fixed protocol, ${percent(data.fixedCost)}`;
   legend.append(fixedLabel);
 
-  data.images.forEach((_, index) => { new Image().src = source(index); });
+  data.images.forEach((_, index) => {
+    new Image().src = source(index);
+    if (index <= data.stop) new Image().src = reconSource(index);
+  });
 
   let level = 0;
   nextButton.addEventListener('click', () => {

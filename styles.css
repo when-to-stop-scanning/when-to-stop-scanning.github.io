@@ -75,10 +75,10 @@ figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; line-height
 /* Step-through of one acquisition */
 #walkthrough { margin-top: 14px; }
 .stepper { margin-top: 30px; }
-.stepper-panels { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px 36px; align-items: start; }
-.stepper-kspace { margin: 0; }
-.stepper-kspace img { width: 100%; background: #000; }
-.stepper-chart { margin: 0; min-width: 0; }
+.stepper-panels { display: grid; grid-template-columns: 180px 180px minmax(0, 1fr); gap: 20px 16px; align-items: start; }
+.stepper-view { margin: 0; }
+.stepper-view img { width: 100%; background: #000; }
+.stepper-chart { margin: 0 0 0 14px; min-width: 0; }
 .stepper-chart svg { width: 100%; height: auto; overflow: visible; }
 .stepper figcaption { margin-top: 10px; font-size: 13px; }
 .stepper-budget { margin-top: 26px; }
@@ -185,8 +185,8 @@ figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; line-height
   .data-table th, .data-table td { padding-inline: 8px; }
 }
 @media (max-width: 700px) {
-  .stepper-panels { grid-template-columns: 1fr; }
-  .stepper-kspace { width: min(250px, 70%); margin-inline: auto; }
+  .stepper-panels { grid-template-columns: 1fr 1fr; }
+  .stepper-chart { grid-column: 1 / -1; margin-left: 0; }
 }
 @media (max-width: 600px) {
   .reading-width, .content-width { width: calc(100% - 36px); }

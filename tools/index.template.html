@@ -81,15 +81,19 @@
         <p class="section-intro">Here <math><msubsup><mi>x</mi><mi>ℓ</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup></math> and <math><msubsup><mi>x</mi><mi>ℓ</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msubsup></math> are the two reconstructions at acquisition level <math><mi>ℓ</mi></math>, the norm averages the squared magnitude over the support <math><mi mathvariant="normal">Ω</mi></math> of the probe reconstruction, and <math><mi>P</mi></math> is its signal power. A fitted map turns the two scores into one score per level, and acquisition stops at the first level whose score is at most a threshold. Each contrast has one threshold, calibrated on fully sampled scans so that the expected fraction of slices that miss a quality target stays within a chosen level <math><mi>α</mi></math>. A clinical sequence acquires all its slices together, so the deployable policy takes one decision for the whole stack.</p>
         <div id="walkthrough" hidden>
           <h3 class="subsection-title" id="walkthrough-title">Follow one acquisition</h3>
-          <p class="section-intro">The steps below follow one held-out fastMRI T2 slice. Each click acquires the next increment and compares the new score with the calibrated threshold.</p>
+          <p class="section-intro">The steps below follow one held-out fastMRI T2 slice. Each click acquires the next increment, reconstructs the slice from all lines acquired so far, and compares the new score with the calibrated threshold.</p>
           <div class="stepper" id="stepper" data-state="probe">
             <div class="stepper-panels">
-              <figure class="stepper-kspace">
+              <figure class="stepper-view">
                 <img id="stepper-kspace" src="assets/demo/kspace-R16.png" alt="" width="320" height="384" decoding="async">
                 <figcaption id="stepper-kspace-caption">Acquired k-space</figcaption>
               </figure>
+              <figure class="stepper-view">
+                <img id="stepper-recon" src="assets/demo/recon-R16.png" alt="" width="320" height="384" decoding="async">
+                <figcaption id="stepper-recon-caption">Reconstruction</figcaption>
+              </figure>
               <figure class="stepper-chart">
-                <svg id="stepper-chart" viewBox="0 0 480 290" role="img" aria-labelledby="stepper-chart-title"><title id="stepper-chart-title">Score of the slice at each acquisition level against the calibrated threshold</title></svg>
+                <svg id="stepper-chart" viewBox="0 0 400 290" role="img" aria-labelledby="stepper-chart-title"><title id="stepper-chart-title">Score of the slice at each acquisition level against the calibrated threshold</title></svg>
                 <figcaption>Hollow points are levels this slice never acquires.</figcaption>
               </figure>
             </div>
@@ -109,7 +113,9 @@
       <!-- Worked example of Figure 1: held-out T2 slice fastmri|file_brain_AXT2_200_2000019|8 under the shared
            policy of split 0. Scores z, discrepancy ratios e, costs, threshold and fixed cost are copied from
            data/h100/uq_v10_results/headline_case.json ("shared"), line counts from
-           MIDL2027/stopping/figures/headlinefigure/assets/fastmri_provenance.json. -->
+           MIDL2027/stopping/figures/headlinefigure/assets/fastmri_provenance.json. The reconstructions
+           (assets/demo/recon-*.png) are the mean of the two posterior samples at each level, regenerated for
+           this slice by tools/make_recon_frames.py with the paper's settings. -->
       <script type="application/json" id="stepper-data">
       {
         "levels": ["16", "8", "6", "4", "3", "2", "1.5", "1"],
