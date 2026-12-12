@@ -35,7 +35,7 @@ python3 MIDL2027/Website/tools/publish.py -m "Describe the change"
 
 ## Placeholders
 
-- The Paper and Code buttons are disabled until each is public. The template marks the spots for the links.
+- The Paper button is disabled until the paper is public. The template marks the spot for the link.
 - Once the paper is on arXiv or OpenReview, also update the BibTeX entry and the line above it.
 
 ## Credits
